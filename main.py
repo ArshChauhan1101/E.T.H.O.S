@@ -14,7 +14,7 @@ if 'discovery_df' not in st.session_state:
 
 # --- Sidebar ---
 st.sidebar.title("🛰️ E.T.H.O.S. Control")
-model_type = st.sidebar.radio("Select Active Model:", ["Random Forest", "Neural Network (MLP)"])
+# model_type = st.sidebar.radio("Select Active Model:", ["Random Forest", "Neural Network (MLP)"])
 st.sidebar.divider()
 if st.sidebar.button("Reset Pipeline"):
     for key in st.session_state.keys():
@@ -24,11 +24,11 @@ if st.sidebar.button("Reset Pipeline"):
 # --- Main UI ---
 st.title("🌌 Extraterrestrial Target Habitability Observation System")
 
-# Model Status Indicator
-if model_type == "Random Forest":
-    st.info(f"🟢 **STATUS:** Engine running via **Random Forest Classifier**")
-else:
-    st.success(f"🟢 **STATUS:** Engine running via **Neural Network (MLP) Optimizer**")
+# # Model Status Indicator
+# if model_type == "Random Forest":
+#     st.info(f"🟢 **STATUS:** Engine running via **Random Forest Classifier**")
+# else:
+#     st.success(f"🟢 **STATUS:** Engine running via **Neural Network (MLP) Optimizer**")
 
 # --- Step 1: File Upload ---
 if st.session_state.stage == 'upload':
@@ -43,7 +43,7 @@ if st.session_state.stage == 'discovery_loading':
     placeholder = st.empty()
     for i in range(5, 0, -1):
         with placeholder.container():
-            st.header(f"🔍 Analyzing Data via {model_type}...")
+            # st.header(f"🔍 Analyzing Data via {model_type}...")
             st.subheader(f"Filtering telescope noise and star-shaking")
         time.sleep(1)
     
