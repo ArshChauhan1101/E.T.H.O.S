@@ -1,67 +1,97 @@
-
 # 🌌 Project E.T.H.O.S.
 ### Extraterrestrial Target Habitability Observation System
 
-[cite_start]Project E.T.H.O.S. is an automated AI pipeline designed to transform raw space data into a ranked list of potentially habitable worlds[cite: 53, 56]. [cite_start]Developed for the PROG74000 course, this system addresses the "noise" bottleneck in astronomical data by using machine learning to distinguish real planets from telescope glitches[cite: 2, 4, 7].
+Project E.T.H.O.S. is an automated machine learning pipeline designed to transform raw space data into validated, potentially habitable worlds. This system addresses the "noise" bottleneck in astronomical data by utilizing AI to distinguish genuine exoplanetary candidates from telescope glitches and stellar anomalies.
 
 ---
 
 ## 🎯 Project Motivation
-[cite_start]Space telescopes like Kepler capture thousands of signals, but many are "False Positives" caused by binary stars, sunspots, or instrument errors[cite: 5, 32, 33]. [cite_start]Manually verifying these is an impossible, time-consuming task for astrobiologists[cite: 34, 44].
+Space telescopes like Kepler capture thousands of signals, but many are "False Positives" caused by binary stars, sunspots, or instrument errors. Manually verifying these is a nearly impossible and time-consuming task for astrobiologists.
 
-[cite_start]**The Goal:** Create an automatic system that quickly filters out fake signals and immediately evaluates real planets for their potential to support life[cite: 46, 47].
-
----
-
-## 🛠️ Tech Stack
-* [cite_start]**Language:** Python 3.13 [cite: 58]
-* [cite_start]**Frontend:** Streamlit (Interactive Web UI) [cite: 63]
-* [cite_start]**Machine Learning:** Scikit-Learn (Random Forest) and PyTorch (Multi-Layer Perceptron) [cite: 60, 61, 75, 76]
-* [cite_start]**Cloud & Tools:** VS Code, Git, Google Colab, and AWS EC2 [cite: 59, 62, 64]
+**The Goal:** Create an automated, lightning-fast discovery engine that quickly filters out counterfeit signals to evaluate authentic planetary bodies.
 
 ---
 
-## 🧬 The AI Pipeline
-[cite_start]The system operates as a two-stage machine learning pipeline[cite: 17]:
+## 🧠 Algorithm Profile
 
-1.  **Phase 1: Exoplanet Discovery Classifier**
-    * [cite_start]**Task:** Binary Classification[cite: 69, 81].
-    * [cite_start]**Input:** Raw Kepler Cumulative Objects of Interest (KOI) data from the NASA Exoplanet Archive[cite: 68].
-    * [cite_start]**Output:** Identifies if a signal is "CONFIRMED" (an exoplanet) or a "FALSE POSITIVE"[cite: 69].
+At the core of E.T.H.O.S. is a robust **Random Forest Classifier**.
 
-2.  **Phase 2: Habitability Assessor**
-    * [cite_start]**Task:** Regression[cite: 94].
-    * [cite_start]**Input:** Physical traits of confirmed planets, such as radius and surface temperature[cite: 14, 85].
-    * [cite_start]**Output:** Predicts an **Earth Similarity Index (ESI)** score between 0.00 and 1.00[cite: 22, 83].
+### Why Random Forest?
+The Random Forest algorithm is an ensemble learning method constructed from numerous decision trees. We selected this algorithm because:
+1. **High Dimensionality Handling**: Kepler transit data comprises multifaceted variables (radius, insolation flux, transit dynamics). Random forests manage complex, high-dimensional datasets exceptionally well.
+2. **Non-linear Relationship Mapping**: Cosmic physics does not follow linear regression lines. Random forest effortlessly models the non-linear intricacies between planetary traits.
+3. **Resilience to Overfitting**: By aggregating the outputs of hundreds of distinct decision trees, the model eliminates the severe overfitting dangers common in deep learning architectures trained on limited planetary constraints.
+
+The system evaluates **25 distinct Kepler Object of Interest (KOI) parameters** (such as Orbital Period, Impact Parameter, Transit Depth, and Equilibrium Temperature) and guarantees a highly reliable binary output: `CONFIRMED` (1) or `FALSE POSITIVE` (0).
 
 ---
 
-## 🚀 Installation & Setup
+## ✨ Features
+*   **Dual-Interface Discovery Engine**:
+    *   **Single Signal Analysis**: Manually input a star system's data points via the interactive web portal for instantaneous validation.
+    *   **Bulk CSV Processing**: Upload raw Kepler batches and evaluate thousands of planets simultaneously in seconds.
+*   **RESTful Machine Learning API**: A blisteringly fast FastAPI backend housing the Random Forest Model stored cleanly in memory structure.
+*   **Immersive Web Dashboard**: A custom Streamlit frontend adorned with an animated, star-studded space aesthetic built using intricate CSS and HTML canvas overlays.
 
-### 1. Clone the Repository
+---
+
+## 🛠️ Tech Stack & Architecture
+
+*   **Machine Learning**: `scikit-learn` (Random Forest Classifier), `joblib`, `pandas`
+*   **Backend System**: `FastAPI`, `Pydantic`, Python 3.13
+*   **Frontend UI**: `Streamlit`
+*   **Deployment Operations**: `Docker` and `Docker Compose`
+
+---
+
+## 🚀 Getting Started
+
+The most reliable way to execute Project E.T.H.O.S. is via its containerized architecture.
+
+### Prerequisites
+*   [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+*   Git
+
+### Deployment Instructions
+
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/ArshChauhan1101/E.T.H.O.S.git
+    cd ETHOS-MLPROJECT-main
+    ```
+
+2.  **Launch via Docker Compose**
+    ```bash
+    docker-compose up --build
+    ```
+
+3.  **Access the System**
+    *   **Discovery Engine Dashboard (Frontend)**: [http://localhost:8501](http://localhost:8501)
+    *   **Backend API Documentation (Swagger UI)**: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+### Manual Local Execution (Without Docker)
+
+If you prefer a bare-metal execution:
+
+**Backend Setup:**
 ```bash
-git clone [https://github.com/ArshChauhan1101/E.T.H.O.S.git](https://github.com/ArshChauhan1101/E.T.H.O.S.git)
-cd E.T.H.O.S.
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 ```
 
-### 2. Set Up Virtual Environment(Optional)
+**Frontend Setup (New Terminal Window):**
 ```bash
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-```
-### 3. Install Dependencies
-```bash
-pip install streamlit pandas numpy scikit-learn torch
-```
-
-### 4. Launch the App
-```bash
+cd frontendcode
+pip install -r requirements.txt
+export API_BASE="http://localhost:8000"
 streamlit run main.py
 ```
 
-## Group 9 Team Members
-Arsh Chauhan 
-Girish Bhuteja 
-Tanishk Sharma 
-Ansh Arora 
+---
+
+## 👨‍🚀 Team Members (Group 9)
+*   Arsh Chauhan
+*   Girish Bhuteja
+*   Tanishk Sharma
+*   Ansh Arora
