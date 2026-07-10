@@ -87,11 +87,3 @@ pip install -r requirements.txt
 export API_BASE="http://localhost:8000"
 streamlit run main.py
 ```
-
----
-
-## 👨‍🚀 Team Members (Group 9)
-*   Arsh Chauhan
-*   Girish Bhuteja
-*   Tanishk Sharma
-*   Ansh Arora
